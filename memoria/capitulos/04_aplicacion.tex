@@ -1,0 +1,21 @@
+\section{Aplicación y procedimiento experimental}\label{sec:aplicacion}
+
+% ---- Capítulo CORTO: no hay implementación propia en esta práctica. Basta explicar cómo se ejecutó
+% ---- y cómo se pasó de los logs a las tablas, para que el estudio sea reproducible.
+\subsection{La aplicación}
+Los algoritmos están implementados en una aplicación Java (\texttt{TSP.jar}, Java 15 o superior) que puede usarse con interfaz gráfica o por consola con un fichero de configuración, \texttt{java -jar TSP.jar config.txt}. Con la interfaz solo puede ejecutarse un algoritmo, un conjunto de datos y un conjunto de parámetros cada vez, por lo que se empleó la consola. Cada ejecución genera un registro en PDF con el algoritmo, el conjunto de datos, los parámetros, la mejor solución, su coste, el número de iteraciones realizadas y el tiempo de ejecución.
+
+\subsection{Procedimiento}
+\begin{enumerate}
+\item Para cada versión, instancia y semilla se generó un fichero de configuración propio (\texttt{scripts/lanzar.py}), con los parámetros del cuadro~\ref{tab:params} y los valores de $\alpha$, $\beta$, reinicialización y suavizado de la versión.
+\item Cada ejecución se lanzó en una carpeta independiente: el nombre del registro que crea la aplicación no incluye la versión y, si se compartiera carpeta, un registro sobrescribiría a otro.
+\item Se ejecutaron varios procesos en paralelo con un máximo de \pendiente{N} procesos por equipo. \pendiente{indicar equipo (CPU, RAM) de cada alumno y quién ejecutó cada algoritmo; comparar versiones de una misma fase siempre en el mismo equipo, porque el límite de 600\,s hace que la velocidad del equipo influya en el resultado.}
+\item Los registros se leyeron automáticamente (\texttt{scripts/consolidar.py}) a un fichero CSV con una fila por ejecución, y las tablas, contrastes estadísticos y figuras de los capítulos siguientes se generaron con \texttt{scripts/generar\_tablas.py}. Ninguna cifra de las tablas se copió a mano.
+\item Las figuras de los recorridos se dibujaron con \texttt{scripts/dibujar\_ruta.py} a partir de la ruta guardada y las coordenadas de la instancia.
+\end{enumerate}
+
+\subsection{Contrastes estadísticos}
+Con 12 bloques (4 instancias $\times$ 3 semillas) por cada versión, las versiones de una fase se comparan con el test de Friedman~\citep{demsar2006}, cuyo estadístico $\chi^2_F$ se complementa con el coeficiente de concordancia $W$ de Kendall. La mejor versión se compara después con cada una de las restantes mediante el test de Wilcoxon de rangos con signo y corrección de Holm para comparaciones múltiples. Se usa un nivel de significación $\alpha=0{,}05$. Con tan pocos bloques, estos contrastes tienen poca potencia: un resultado no significativo no demuestra que dos versiones sean equivalentes.
+
+\subsection{Cobertura de los datos}
+\pendiente{una frase: se completaron 252 + 12 ejecuciones de 264 previstas (indicar si alguna falló y por qué).}

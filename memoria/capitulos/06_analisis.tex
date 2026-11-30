@@ -1,0 +1,34 @@
+\section{Análisis de resultados}\label{sec:analisis}
+
+% ---- Esta es la parte MÁS valorada de la práctica (la profesora pidió un análisis más elaborado que en la 2).
+% ---- Cada apartado trae preguntas guía: responderlas con los datos de las tablas de este capítulo.
+
+\subsection{Influencia de \texorpdfstring{$\alpha$ y $\beta$}{alfa y beta}}
+\tablaauto{SCH_factores}
+\tablaauto{SHMP_factores}
+\tablaauto{SHMM_factores}
+\pendiente{¿Qué combinación $(\alpha,\beta)$ funciona mejor en cada algoritmo y en cada tamaño de instancia? ¿Coincide en los tres algoritmos? Explicar por qué: $\beta$ alto da más peso a la distancia (comportamiento más voraz), $\alpha$ alto da más peso a la feromona (más memoria colectiva, riesgo de estancamiento).}
+
+\subsection{Reinicialización y suavizado}
+\pendiente{¿Reinicializar ayuda? Comparar pares de versiones idénticas salvo la reinicialización (mismas $\alpha,\beta$). En SHMM, ¿aporta algo el suavizado? ¿Dependen estos efectos de la instancia (u1060 frente a las pequeñas)? Con 600\,s y 10\,000 iteraciones, ¿se llega a producir estancamiento en u1060? Mirar las iteraciones de la tabla siguiente.}
+
+\subsection{Iteraciones y tiempo}
+\tablaauto{SCH_tiempos}
+\tablaauto{SHMP_tiempos}
+\tablaauto{SHMM_tiempos}
+\pendiente{¿En qué instancias se agotan las 10\,000 iteraciones antes que los 600\,s y en cuáles manda el tiempo? ¿Qué implicación tiene para la comparación (una versión más lenta hace menos iteraciones en el mismo tiempo)?}
+
+\subsection{Dispersión entre semillas}
+\figautoancho{fig_SCH_desv}{1}{SCH: desviación (\%) por semilla (puntos) y media (rombo).}{sch_desv}
+\figautoancho{fig_SHMP_desv}{1}{SHMP: desviación (\%) por semilla (puntos) y media (rombo).}{shmp_desv}
+\figautoancho{fig_SHMM_desv}{1}{SHMM: desviación (\%) por semilla (puntos) y media (rombo).}{shmm_desv}
+\pendiente{¿Qué versiones son más estables entre semillas? ¿Hay diferencias que quedan dentro del ruido de las semillas?}
+
+\subsection{Efecto del tamaño de la instancia}
+\pendiente{¿Cómo cambia la calidad (desviación) al pasar de 130 a 1\,060 ciudades? ¿Cambia el orden de las versiones con el tamaño? Relacionar con el número de iteraciones que da tiempo a hacer.}
+
+\subsection{Cuánto se acerca el mejor resultado al óptimo}
+\pendiente{Desviación de la mejor solución de cada instancia frente al mejor conocido. Qué falta y por qué (parámetros fijos, solo 3 semillas, 600\,s).}
+
+\subsection{Limitaciones}
+\pendiente{Pocas semillas (3) y pocas instancias (4): los contrastes tienen poca potencia; el límite por tiempo hace que el resultado dependa del equipo; parámetros fijos distintos de $\alpha,\beta$, reinicialización y suavizado no se han explorado; la comparación con las prácticas 1 y 2 usa presupuestos distintos (evaluaciones frente a tiempo).}

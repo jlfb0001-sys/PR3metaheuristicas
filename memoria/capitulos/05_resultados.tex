@@ -1,0 +1,45 @@
+\section{Resultados}\label{sec:resultados}
+
+% ---- Las tablas y figuras de este capítulo las genera scripts/generar_tablas.py: NO se escriben a mano.
+% ---- Tras cada fase hay que escribir 1-2 párrafos que describan lo que se ve (con las macros \SCHMejor, etc.).
+Cada tabla muestra, para cada versión, el resultado en las cuatro instancias promediado en las tres semillas. La desviación se mide respecto al mejor coste conocido (tabla~\ref{tab:instancias}). Los costes individuales de cada semilla están en el anexo~\ref{app:completos}.
+
+\subsection{Fase 1: Sistema de Colonia de Hormigas (3 versiones)}\label{sec:f1}
+\tablaauto{SCH_costes}
+\tablaauto{SCH_desv}
+\tablaauto{SCH_rangos}
+\tablaauto{SCH_wilcoxon}
+\pendiente{Fase 1. Decir qué versión de SCH queda primera (\SCHMejor, desviación media \SCHMejorDesv\,\%), si Friedman es significativo ($\chi^2_F=\SCHFriedmanChi$, $p$ \SCHFriedmanP) y qué comparaciones por pares de la tabla de Wilcoxon son significativas. No repetir toda la tabla en texto.}
+
+\subsection{Fase 2: Sistema de Hormigas Mejor-Peor (6 versiones)}\label{sec:f2}
+\tablaauto{SHMP_costes}
+\tablaauto{SHMP_desv}
+\tablaauto{SHMP_rangos}
+\tablaauto{SHMP_wilcoxon}
+\pendiente{Fase 2. Versión ganadora (\SHMPMejor), Friedman ($\chi^2_F=\SHMPFriedmanChi$, $p$ \SHMPFriedmanP, $W=\SHMPKendallW$), pares significativos.}
+
+\subsection{Fase 3: Sistema de Hormigas Max-Min (12 versiones)}\label{sec:f3}
+\tablaauto{SHMM_costes}
+\tablaauto{SHMM_desv}
+\tablaauto{SHMM_rangos}
+\tablaauto{SHMM_wilcoxon}
+\pendiente{Fase 3. Versión ganadora (\SHMMMejor), Friedman ($\chi^2_F=\SHMMFriedmanChi$, $p$ \SHMMFriedmanP, $W=\SHMMKendallW$), pares significativos.}
+
+\subsection{Fase 4: mejores de SCH, SHMP y SHMM frente a Lin-Kernighan}\label{sec:f4}
+\tablaauto{COMP_costes}
+\tablaauto{COMP_desv}
+\tablaauto{COMP_rangos}
+\tablaauto{COMP_wilcoxon}
+\figautoancho{fig_COMP_desv}{1}{Fase 4: dispersión por semilla (puntos) y media (rombo) de la desviación (\%) de cada algoritmo.}{comp_desv}
+\pendiente{Fase 4. Mejor algoritmo de la práctica 3: \COMPMejor. Contraste ($\chi^2_F=\COMPFriedmanChi$, $p$ \COMPFriedmanP). Comentar el coste en tiempo de LK frente a las hormigas (tabla de tiempos del anexo).}
+
+\subsection{Fase 5: comparación global con las prácticas 1 y 2}\label{sec:f5}
+\tablaauto{GLOB_costes}
+\tablaauto{GLOB_desv}
+\tablaauto{GLOB_rangos}
+\tablaauto{GLOB_tiempos}
+\figautoancho{fig_GLOB_barras}{0.8}{Comparación global: desviación media (\%) por instancia.}{glob_barras}
+\pendiente{Fase 5. Indicar qué se considera «mejor» de la práctica 1 (calidad sola o equilibrio calidad/tiempo) y por qué; comparar \COMPMejor\ con el mejor de las prácticas 1 y 2 (aclarar que la práctica 1 usó las semillas del DNI y la práctica 2 las semillas 12345, 23456 y 34567, por lo que los bloques se emparejan por orden de semilla); comentar el tiempo, porque los algoritmos de las prácticas anteriores se limitaban por evaluaciones y estos por tiempo.}
+
+\subsection{Mejores soluciones encontradas}
+\pendiente{Insertar con \texttt{figauto} las figuras ruta\_<instancia>\_<versión> generadas con dibujar\_ruta.py --mejores, por ejemplo: \texttt{\textbackslash figautoancho\{ruta\_a280\_SHMP\_a1b1\_R1\}\{0.6\}\{Mejor recorrido en a280\}\{ruta\_a280\}}. Indicar el coste de la mejor solución de cada instancia.}

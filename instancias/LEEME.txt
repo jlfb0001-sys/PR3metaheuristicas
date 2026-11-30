@@ -1,0 +1,2 @@
+FALTA ch130.tsp  -> copiarlo aquí desde la práctica 1 (con el nombre ch130.tsp). El ZIP de la práctica 3 solo
+trae a280, pr144 y u1060 (corregidos). wi29, dj38 y qa194 vienen en la aplicación y sirven solo para pruebas.

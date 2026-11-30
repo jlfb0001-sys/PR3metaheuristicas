@@ -1,0 +1,12 @@
+# Para usar con Git: se versionan scripts, memoria, datos (csv pequeños) y planificación.
+experimentos/        # logs PDF pesados (u1060: 30-45 MB cada uno)
+__pycache__/
+*.pyc
+memoria/*.aux
+memoria/*.log
+memoria/*.out
+memoria/*.toc
+memoria/*.bbl
+memoria/*.blg
+memoria/*.fls
+memoria/*.fdb_latexmk

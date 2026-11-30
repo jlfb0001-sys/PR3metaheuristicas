@@ -1,0 +1,38 @@
+\section{Descripción del problema}\label{sec:problema}
+
+% ---- BORRADOR: adaptar con las palabras de la memoria de la práctica 2 (apartado 1). ----
+\subsection{Qué problema resolvemos}
+El problema del viajante de comercio (\emph{Travelling Salesman Problem}, TSP) consiste en, dadas $n$ ciudades y la distancia entre cada par de ellas, encontrar el recorrido cerrado de menor longitud que visita cada ciudad exactamente una vez y regresa a la ciudad de partida. Es un problema NP-duro, por lo que para tamaños medianos o grandes se recurre a metaheurísticas. Trabajamos con el TSP simétrico en el plano euclídeo (tipo \texttt{EUC\_2D} de TSPLIB~\citep{reinelt1991tsplib}): cada ciudad es un punto $(x,y)$ y la distancia entre las ciudades $i$ y $j$ es
+\begin{equation}
+d(i,j)=\sqrt{(x_i-x_j)^2+(y_i-y_j)^2},\qquad d(i,j)=d(j,i).
+\end{equation}
+
+En las prácticas 1 y 2 se resolvió con algoritmos constructivos y de trayectoria (Greedy, Búsqueda Local, Búsqueda Tabú) y con un algoritmo evolutivo generacional. En esta práctica se estudian tres sistemas de hormigas y el algoritmo de Lin-Kernighan, utilizando una aplicación ya implementada y proporcionada por el profesorado.
+
+\subsection{Restricciones y función objetivo}
+Un recorrido $S$ es factible si contiene todas las ciudades (cobertura completa, $|S|=n$), ninguna aparece repetida (sin subciclos) y es circular: tras la última ciudad se regresa a la primera y el coste de ese arco cuenta. El objetivo es de minimización:
+\begin{equation}
+\min C(S)=\sum_{i=1}^{n-1} d\bigl(S[i],S[i+1]\bigr)+d\bigl(S[n],S[1]\bigr).
+\end{equation}
+Los sistemas de hormigas construyen cada solución añadiendo ciudades no visitadas, de modo que cada hormiga produce siempre una permutación válida.
+
+\subsection{Instancias utilizadas}
+Se emplean las cuatro instancias que fija el guion. Como referencia para las desviaciones se usa el mejor coste conocido de cada una (el mismo que en la práctica 2).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+\textbf{Instancia} & \textbf{Ciudades $n$} & \textbf{Mejor coste conocido}\\
+\midrule
+ch130 & 130 & 6\,110\\
+pr144 & 144 & 58\,537\\
+a280 & 280 & 2\,579\\
+u1060 & 1\,060 & 224\,094\\
+\bottomrule
+\end{tabular}
+\caption{Instancias utilizadas y mejor coste conocido.}\label{tab:instancias}
+\end{table}
+
+\revisar{comprobar que los mejores costes coinciden con la tabla 1 de la memoria de la práctica 2 y que ch130 es el mismo fichero que se usó entonces.}
+\noindent La desviación porcentual de una ejecución con coste $C$ respecto al mejor conocido $C^{*}$ se calcula como $100\,(C-C^{*})/C^{*}$.

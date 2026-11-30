@@ -1,0 +1,45 @@
+\section{Descripción de los algoritmos}\label{sec:algoritmos}
+
+% ---- BORRADOR. La profesora pidió descripciones BREVES: cómo funciona cada algoritmo y en qué se
+% ---- diferencia de los demás (sin diagrama de flujo ni pseudocódigo). Reescribir con palabras propias.
+Los tres sistemas de hormigas comparten la idea básica de la optimización por colonias de hormigas: en cada iteración un conjunto de hormigas artificiales construye recorridos completos, eligiendo la siguiente ciudad de forma probabilista en función de la feromona depositada en las aristas, $\tau_{ij}$, y de una información heurística, $\eta_{ij}=1/d(i,j)$. Los exponentes $\alpha$ y $\beta$ regulan el peso de cada término. Después, la feromona se actualiza (evaporación y refuerzo). Se diferencian en la regla de transición, en quién deposita feromona y en los mecanismos para equilibrar intensificación y diversificación. \revisar{las fórmulas son las de las publicaciones originales; comprobar con la profesora/manual si la aplicación se aparta de ellas.}
+
+\subsection{Sistema de Colonia de Hormigas (SCH)}
+El SCH~\citep{dorigo1997acs} es una evolución del Sistema de Hormigas clásico~\citep{dorigo1996as} con tres cambios:
+\begin{itemize}
+\item \textbf{Regla de transición pseudoaleatoria proporcional.} Con probabilidad $q_0$ ($=0{,}95$) la hormiga elige de forma voraz la ciudad $j$ no visitada que maximiza $\tau_{ij}^{\alpha}\eta_{ij}^{\beta}$; con probabilidad $1-q_0$ elige con la regla probabilista habitual. Con $q_0$ alto, el algoritmo explota mucho y explora poco.
+\item \textbf{Actualización global solo de la mejor.} Al final de cada iteración solo deposita feromona la mejor hormiga (aquí, la mejor global), y la feromona de sus aristas se evapora a la vez con el parámetro de actualización global ($0{,}1$).
+\item \textbf{Actualización local (en línea).} Cada vez que una hormiga atraviesa una arista, se reduce su feromona hacia el valor inicial, lo que disminuye su atractivo para las siguientes hormigas y favorece que construyan recorridos distintos.
+\end{itemize}
+
+\subsection{Sistema de Hormigas Max-Min (SHMM)}
+El SHMM~\citep{stutzle2000mmas} modifica el SCH para evitar el estancamiento. Solo la mejor solución (la mejor global o la mejor de la iteración) deposita feromona y el valor de la feromona en cada arista queda acotado al intervalo $[\tau_{min},\tau_{max}]$. La matriz se inicializa con feromona máxima, lo que fuerza una exploración mayor al principio. Incorpora además:
+\begin{itemize}
+\item \textbf{Reinicialización:} cuando se detecta estancamiento (iteraciones sin mejora por encima del 5\,\% del total) la matriz vuelve a los valores máximos.
+\item \textbf{Suavizado de feromona:} reduce las diferencias entre aristas (coeficiente $0{,}5$) para recuperar diversidad cuando el algoritmo converge.
+\end{itemize}
+\noindent En la aplicación, $P_{best}$ ($0{,}05$) sirve para calcular la feromona mínima $\tau_{min}$, y la convergencia se comprueba cada 100 iteraciones con un factor de convergencia de $0{,}05$. La hormiga que aporta feromona puede ser la mejor global, la mejor de la iteración o ambas; en este estudio es siempre la mejor global, por lo que los porcentajes que controlan la alternancia entre ambas (0,08 y 0,005) no intervienen. \revisar{explicar con el manual qué hace la aplicación al detectar convergencia y cómo calcula $\tau_{max}$ y $\tau_{min}$.}
+
+\subsection{Sistema de Hormigas Mejor-Peor (SHMP)}
+El SHMP~\citep{cordon2000bwas} incorpora componentes de computación evolutiva al sistema de hormigas. Mantiene la regla de transición del Sistema de Hormigas y cambia:
+\begin{itemize}
+\item \textbf{Actualización más explotativa:} se evaporan todos los rastros, se refuerzan las aristas de la mejor solución global y se penalizan las aristas de la peor solución de la iteración que no pertenecen a la mejor.
+\item \textbf{Mutación de rastros:} según el manual, con probabilidad $0{,}01$ se modifica la feromona de un arco, lo que introduce diversidad en la matriz. \revisar{concretar cuánto se modifica la feromona al mutar.}
+\item \textbf{Reinicialización} de la búsqueda cuando se estanca.
+\end{itemize}
+
+\subsection{Lin-Kernighan (LK)}
+Lin-Kernighan~\citep{lin1973lk} no es un sistema de hormigas: es una búsqueda local específica para el TSP. Parte de un recorrido inicial y lo mejora intercambiando aristas ($k$-opt) con un valor de $k$ variable: en cada paso se decide dinámicamente cuántas aristas quitar y añadir según la ganancia acumulada. Termina cuando no encuentra mejoras, en un óptimo local. Su ventaja es que obtiene soluciones de alta calidad con poco coste; su límite, que no garantiza el óptimo global y no usa memoria entre ejecuciones. Frente a los sistemas de hormigas, es una heurística de mejora y no de construcción probabilista guiada por feromona. En la aplicación termina en pocas iteraciones (segundos incluso en u1060), por lo que no agota el tiempo asignado.
+
+\subsection{Resumen de diferencias}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{3.0cm}p{3.0cm}p{3.0cm}p{3.0cm}}
+\toprule
+\textbf{SCH} & \textbf{SHMM} & \textbf{SHMP} & \textbf{LK}\\
+\midrule
+Regla pseudoaleatoria ($q_0$), actualización local y global solo de la mejor & Feromona acotada $[\tau_{min},\tau_{max}]$, reinicialización y suavizado & Refuerzo de la mejor, penalización de la peor, mutación y reinicialización & Búsqueda local $k$-opt variable sin feromona\\
+\bottomrule
+\end{tabular}
+\caption{Diferencias esenciales entre los algoritmos estudiados.}\label{tab:difalg}
+\end{table}

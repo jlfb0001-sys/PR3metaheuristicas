@@ -1,0 +1,25 @@
+\section{Registros de ejecución y reproducibilidad}\label{app:registros}
+Los comandos empleados fueron:
+\begin{lstlisting}
+python scripts/comprobar_entorno.py
+python scripts/lanzar.py --quien david  --workers 2    # SCH, SHMP, LK
+python scripts/lanzar.py --quien juanlu --workers 2    # SHMM
+python scripts/consolidar.py --quien david
+python scripts/generar_tablas.py
+python scripts/dibujar_ruta.py --mejores
+\end{lstlisting}
+Ejemplo del contenido de un fichero de configuración generado (versión SHMM con $\alpha=1$, $\beta=2$, con reinicialización y con suavizado):
+\begin{lstlisting}
+Archivos=a280_fixed.tsp
+Semillas=77693894
+Algoritmos=SHMM
+Iteraciones=10000
+Segundos de ejecucion=600
+Tamanio de la poblacion=10
+Alfa=1
+Beta=2
+Reinicializacion=true
+Suavizado de feromona=true
+...
+\end{lstlisting}
+\pendiente{Añadir un fragmento de uno de los registros PDF de la aplicación (cabecera con parámetros, coste, iteraciones y tiempo) y la tabla de máquinas utilizadas.}

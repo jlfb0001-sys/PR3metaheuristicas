@@ -1,0 +1,55 @@
+\section{Parámetros de ejecución}\label{sec:parametros}
+
+\subsection{Configuración común}
+Todos los algoritmos se ejecutan con la aplicación del guion (fichero \texttt{TSP.jar}), que lee un fichero de configuración de texto. Los valores comunes a todas las ejecuciones son los del enunciado:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{7.2cm}p{2.2cm}p{4.4cm}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Algoritmos que lo usan}\\
+\midrule
+Instancias & ch130, pr144, a280, u1060 & Todos\\
+Semillas (DNI de los alumnos) & 77693894, 49839677, 76739948 & Todos\\
+Número máximo de iteraciones & 10\,000 & SCH, SHMM, SHMP, LK\\
+Tiempo máximo por ejecución (s) & 600 & SCH, SHMM, SHMP, LK\\
+Tamaño de la población (hormigas) & 10 & SCH, SHMM, SHMP\\
+$q_0$ & 0,95 & SCH\\
+Actualización global de feromona ($\rho$) & 0,1 & SCH (según el manual; SHMM y SHMP también la muestran)\\
+Actualización local de feromona & 0,1 & SCH, SHMM, SHMP\\
+Feromona inicial & 100 & SCH, SHMP\\
+Probabilidad de mutación & 0,01 & SHMP\\
+Porcentaje de iteraciones para considerar estancamiento & 0,05 & SHMM, SHMP\\
+Hormiga que aporta feromona (mejor global, mejor iteración o ambas) & mejor global & SCH, SHMM\\
+Porcentaje de iteraciones inicial para usar mejor global & 0,08 & SCH, SHMM (solo actúa si aportan ambas hormigas)\\
+Porcentaje de reducción de iteraciones & 0,005 & SCH, SHMM (solo actúa si aportan ambas hormigas)\\
+Iteraciones para comprobar la convergencia & 100 & SHMM\\
+Factor de convergencia & 0,05 & SHMM\\
+Coeficiente de suavizado de feromona & 0,5 & SHMM\\
+$P_{best}$ & 0,05 & SHMM\\
+\bottomrule
+\end{tabular}
+\caption{Parámetros fijos del estudio.}\label{tab:params}
+\end{table}
+La columna «Algoritmos que lo usan» sigue el anexo 1 del manual de usuario de la aplicación. Como en este estudio la hormiga que aporta feromona es siempre la mejor global, los dos porcentajes asociados a la opción «ambas» no intervienen.
+
+\subsection{Parámetros que se varían}
+Se estudian $\alpha\in\{1,2\}$ y $\beta\in\{1,2\}$ con las tres combinaciones $(1,1)$, $(2,1)$ y $(1,2)$, la reinicialización ante estancamiento (sí/no) en SHMP y SHMM, y el suavizado de feromona (sí/no) en SHMM. Resultan 21 versiones de hormigas más Lin-Kernighan:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Algoritmo} & \textbf{Versiones} & \textbf{$(\alpha,\beta)$} & \textbf{Reinic.} & \textbf{Suav.} & \textbf{Nº}\\
+\midrule
+SCH  & fase 1 & (1,1), (2,1), (1,2) & --- & --- & 3\\
+SHMP & fase 2 & (1,1), (2,1), (1,2) & sí / no & --- & 6\\
+SHMM & fase 3 & (1,1), (2,1), (1,2) & sí / no & sí / no & 12\\
+LK   & fase 4 & --- & --- & --- & 1\\
+\bottomrule
+\end{tabular}
+\caption{Versiones estudiadas. En total, $21\times 4\times 3=252$ ejecuciones de hormigas y $4\times 3=12$ de Lin-Kernighan.}\label{tab:versiones}
+\end{table}
+
+\subsection{Diseño experimental}
+Cada versión se ejecuta una vez por instancia y semilla (4 instancias $\times$ 3 semillas $=$ 12 ejecuciones). La mejor versión de cada familia se elige por el menor \emph{rango medio por instancia}: en cada instancia se ordenan las versiones por su coste medio en las tres semillas y se promedian los puestos. En caso de empate decide la menor desviación media. Los contrastes estadísticos (Friedman y Wilcoxon con corrección de Holm) se explican en el apartado~\ref{sec:resultados}.

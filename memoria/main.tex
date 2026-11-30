@@ -1,0 +1,30 @@
+% ============================================================================
+%  MEMORIA · Práctica 3 · Metaheurísticas · Universidad de Jaén
+%  Compilar:  latexmk -pdf main.tex      (o botón «Compilar» de Overleaf/TeXstudio)
+%  Antes de entregar: \borradorfalse y revisar que no quede nada rojo/naranja.
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\input{preambulo}
+% \borradorfalse   % <- QUITAR el % antes de entregar: así cualquier [PENDIENTE] da error de compilación
+
+\begin{document}
+\input{portada}
+\tableofcontents
+\clearpage
+
+\input{capitulos/01_problema}
+\input{capitulos/02_parametros}
+\input{capitulos/03_algoritmos}
+\input{capitulos/04_aplicacion}
+\input{capitulos/05_resultados}
+\input{capitulos/06_analisis}
+\input{capitulos/07_conclusiones}
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+
+\appendix
+\input{capitulos/A_resultados_completos}
+\input{capitulos/B_registros}
+\end{document}

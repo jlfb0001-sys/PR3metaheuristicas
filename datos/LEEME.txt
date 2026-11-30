@@ -1,0 +1,12 @@
+CARPETA datos/
+==============
+resultados_david.csv / resultados_juanlu.csv  -> los genera scripts/consolidar.py (NO editar a mano)
+mejores_conocidos.csv                         -> mejor coste conocido de cada instancia (ya rellenado)
+p1_p2.csv                                     -> YA PRERRELLENADO (fase 5) con los resultados por semilla extraídos de las memorias:
+                                                 P1 = Búsqueda Tabú (mejor de la práctica 1 en calidad), 12 filas
+                                                 P2 = GEN OX2 E=2,kB=3,kW=2 (primero del ranking de la práctica 2), 12 filas.
+                                                 VERIFICAR los números contra vuestras memorias y los ficheros de log. Columnas:
+                                                 practica,algoritmo,instancia,semilla,coste,tiempo_s (tiempo en SEGUNDOS).
+                                                 Si preferís otro algoritmo de P1 (p. ej. Búsqueda Local por su rapidez), añadid sus filas
+                                                 y usad --p1 "nombre" en generar_tablas.py.
+mejores_p3.json                               -> lo escribe generar_tablas.py (mejor versión de cada familia)
